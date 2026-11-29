@@ -1,37 +1,28 @@
-# Commit Message Format
-Commit messages should follow a format that includes a `type`, `scope`, `file`, and `subject`.
+Commit message 包括三个字段：type（必需）、scope（可选）和subject（必需）。
 
-```fix
-<type> (<scope>): (<file>) <subject>
-```
-Note: `scope` and `file are optional.
+（1）type
 
-Example - `fix (server): prevented downed players from interacting with objects`
+type用于说明 commit 的类别，只允许使用下面7个标识。
 
-Any line of the commit message cannot be longer than 100  characters. This makes the message easier to read on GitHub as well as in various git tools.
+        feat：新功能（feature）
+        fix：修补bug
+        docs：文档（documentation）
+        style： 格式（不影响代码运行的变动）
+        refactor：重构（即不是新增功能，也不是修改bug的代码变动）
+        test：增加测试
+        chore：构建过程或辅助工具的变动
 
-## Type
-Must be one of the following:
+如果type为feat和fix，则该 commit 将肯定出现在 Change log 之中。其他情况（docs、chore、style、refactor、test）由你决定，要不要放入 Change log，建议是不要。
 
-* **chore**: Changes to the build process or auxiliary tools and libraries such as documentation generation.
-* **deploy**: An automated commit, normally from a workflow.
-* **docs**: Only documentation changes.
-* **enhance**: Improvements to an existing feature.
-* **feat**: A new feature, or a significant change to an existing feature.
-* **fix**: A bug fix.
-* **perf**: A code change that improves performance.
-* **refactor**: A code change that neither fixes a bug nor adds a feature.
-* **style**: Changes that do not affect the meaning of the code (whitespace, formatting, missing semicolons, etc.)
+（2）scope
 
-## Scope
-The scope is optional and can be anything specifying the location of the commit change.
+scope用于说明 commit 影响的范围，比如数据层、控制层、视图层等等，视项目不同而不同。
 
-## File
-The file is optional and could specify a change in a specific file. This should be the file's path from the root of the repository; for example, `src/index.ts`.
+（3）subject
 
-## Subject
-The subject contains succinct description of the change:
+subject是 commit 目的的简短描述，不超过50个字符。
 
-* Use the past tense: `changed` not `change` nor `changes`.
-* Do not use a period (.) at the end.
-* Do not use markdown formatting.
+        以动词开头，使用第一人称现在时，比如change，而不是changed或changes
+        第一个字母小写
+        结尾不加句号（.）
+
