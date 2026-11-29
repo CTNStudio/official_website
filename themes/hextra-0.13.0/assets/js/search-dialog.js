@@ -56,6 +56,7 @@
     document.addEventListener('keydown', handleGlobalKeyDown);
 
     input.addEventListener('input', runSearch);
+    input.addEventListener('compositionend', () => runSearch());
     dialog.addEventListener('keydown', handleDialogKeyDown);
 
     // Click on backdrop closes the dialog.
