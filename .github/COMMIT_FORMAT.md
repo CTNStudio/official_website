@@ -1,3 +1,4 @@
+## THESE TEXTS ALL FROM https://ruanyifeng.com/blog/2016/01/commit_message_change_log.html
 Commit message 包括三个字段：type（必需）、scope（可选）和subject（必需）。
 
 （1）type
