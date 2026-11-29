@@ -115,6 +115,12 @@ layout: hextra-home
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var idx=0,ready=false,introing=false,aborted=false,raf=null;
   var scrolling=false,scrollRaf=0;
+  var busy=false,busyTimer=0;
+  function lockInput(ms){
+    busy=true;
+    clearTimeout(busyTimer);
+    busyTimer=setTimeout(function(){busy=false;},ms);
+  }
   var HOLD=1650;
   try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}
   sec.classList.add('intro');
@@ -150,9 +156,14 @@ layout: hextra-home
     el.style.opacity=String(op);
     el.style.zIndex=String(z);
   }
-  function render(){
+  var lastIdx=-1,lastW=0,lastH=0;
+  function render(force){
     if(!ready)return;
     var r=stageRect();
+    if(!force&&idx===lastIdx&&Math.round(r.width)===lastW&&Math.round(r.height)===lastH)return;
+    lastIdx=idx;
+    lastW=Math.round(r.width);
+    lastH=Math.round(r.height);
     cards.forEach(function(el,i){
       var t=0.5+(idx-i)*STEP;
       var d=Math.abs(i-idx);
@@ -178,7 +189,7 @@ layout: hextra-home
     return k<0?0:(k>n-1?n-1:k);
   }
   function sync(){
-    if(scrolling)return;
+    if(scrolling||busy||introing)return;
     var next=idxFromProgress();
     if(next!==idx){idx=next;render();}
   }
@@ -187,8 +198,8 @@ layout: hextra-home
     return r.bottom>0&&r.top<window.innerHeight;
   }
   function onScroll(){
-    if(!ready&&!introing&&!scrolling&&track.getBoundingClientRect().top<=1)intro();
-    else if(introing&&!scrolling)abortIntro();
+    if(!ready&&!introing&&!scrolling&&!busy&&track.getBoundingClientRect().top<=1)intro();
+    if(introing&&track.getBoundingClientRect().bottom<0)finalizeIntro();
     if(!ready||!inRange())return;
     if(raf)return;
     raf=requestAnimationFrame(function(){raf=null;sync();});
@@ -237,8 +248,9 @@ layout: hextra-home
   }
   function goTo(i){
     var next=Math.max(0,Math.min(n-1,i));
-    if(next===idx)return;
+    if(next===idx||busy||introing)return;
     idx=next;
+    lockInput(700);
     scrollToIdx();
     render();
   }
@@ -249,23 +261,22 @@ layout: hextra-home
   function step(dir){
     var next=idx+dir;
     if(next<0||next>n-1)return false;
-    if(introing)abortIntro();
-    if(!ready)return false;
+    if(!ready||introing||busy)return false;
     idx=next;
+    lockInput(700);
     scrollToIdx();
-    render();
+    render(true);
     return true;
   }
-  function abortIntro(){
+  function finalizeIntro(){
     if(!introing)return;
     aborted=true;
     introing=false;
     ready=true;
-    sec.classList.add('intro');
+    sec.classList.remove('intro');
     cards.forEach(function(c){c.style.transitionDelay='';});
     idx=idxFromProgress();
-    render();
-    requestAnimationFrame(function(){sec.classList.remove('intro');});
+    render(true);
   }
   function intro(){
     if(introing||ready)return;
@@ -294,7 +305,7 @@ layout: hextra-home
       introing=false;
       sec.classList.remove('intro');
       idx=idxFromProgress();
-      render();
+      render(true);
     }
     requestAnimationFrame(frame);
   }
@@ -328,8 +339,6 @@ layout: hextra-home
     });
   }
   function bindGestures(){
-    var lock=false;
-    function unlock(){lock=false;}
     function wheel(e){
       if(!inRange())return;
       var r=track.getBoundingClientRect();
@@ -337,49 +346,52 @@ layout: hextra-home
         if(e.deltaY<=0)return;
         if(r.top>window.innerHeight)return;
         e.preventDefault();
-        if(lock)return;
-        lock=true;
-        setTimeout(unlock,560);
+        if(busy||introing)return;
+        lockInput(560);
         snapToSection();
         return;
       }
       var dir=e.deltaY>0?1:-1;
       if((dir>0&&idx>=n-1)||(dir<0&&idx<=0))return;
       e.preventDefault();
-      if(introing){abortIntro();return;}
-      if(!ready||lock)return;
-      lock=true;
-      setTimeout(unlock,680);
+      if(introing||busy||!ready||scrolling)return;
       step(dir);
     }
     window.addEventListener('wheel',wheel,{passive:false});
-    var ty=null;
+    var ty=null,swiped=false;
     window.addEventListener('touchstart',function(e){
-      if(e.touches.length!==1)return;
+      if(e.touches.length!==1){ty=null;return;}
       ty=e.touches[0].clientY;
+      swiped=false;
     },{passive:true});
     window.addEventListener('touchmove',function(e){
-      if(ty===null||!inRange())return;
-      var dy=ty-e.touches[0].clientY;
-      if(Math.abs(dy)<24)return;
-      var dir=dy>0?1:-1;
+      if(ty===null)return;
+      if(!inRange())return;
+      var diff=ty-e.touches[0].clientY;
+      var dir=diff>0?1:-1;
       var r=track.getBoundingClientRect();
+      if(r.top<=1){
+        if((dir>0&&idx>=n-1)||(dir<0&&idx<=0))return;
+        e.preventDefault();
+      }
+      if(swiped||Math.abs(diff)<40)return;
       if(r.top>1){
         if(dir<1)return;
         if(r.top>window.innerHeight)return;
         e.preventDefault();
-        ty=e.touches[0].clientY;
+        swiped=true;
+        if(busy||introing)return;
+        lockInput(560);
         snapToSection();
         return;
       }
       if((dir>0&&idx>=n-1)||(dir<0&&idx<=0))return;
       e.preventDefault();
-      ty=e.touches[0].clientY;
-      if(introing){abortIntro();return;}
-      if(!ready)return;
+      swiped=true;
+      if(introing||busy||!ready||scrolling)return;
       step(dir);
     },{passive:false});
-    window.addEventListener('touchend',function(){ty=null;},{passive:true});
+    window.addEventListener('touchend',function(){ty=null;swiped=true;},{passive:true});
   }
   bindGestures();
   if(reduce){
@@ -389,7 +401,7 @@ layout: hextra-home
     render();
   }else{
     window.addEventListener('scroll',onScroll,{passive:true});
-    window.addEventListener('resize',function(){render();sync();},{passive:true});
+    window.addEventListener('resize',function(){render(true);sync();},{passive:true});
     if(window.matchMedia('(hover:none)').matches)tapReveal();
   }
 })();
