@@ -1,4 +1,4 @@
-## THESE TEXTS ALL FROM https://ruanyifeng.com/blog/2016/01/commit_message_change_log.html
+## THESE TEXTS ALL FROM https://ruanyifeng.com/blog/2016/01/commit_message_change_log.html，在遵循自由转载-非商用-非衍生-保持署名（创意共享3.0许可证）的许可下复制
 Commit message 包括三个字段：type（必需）、scope（可选）和subject（必需）。
 
 （1）type
