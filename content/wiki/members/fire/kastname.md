@@ -1,9 +1,7 @@
 ---
 title: Kastname
 type: docs
-weight: 16
-prev: /prizmarin
-next: /pants-jk
+weight: 1
 ---
 ## 个人信息
 
@@ -12,7 +10,7 @@ next: /pants-jk
 - 别称：KN
 
 ## 简介
-星屹工作室（CTN STUDIO）的前副室长，现已被星零大队长于2024年年初开除。
+星屹工作室（CTN STUDIO）的前副室长，现已被星零大队长于2024年年初辞退。
 
 Kastname 在萝卜论坛风波后，于2023年1月22日加入工作室。
 
