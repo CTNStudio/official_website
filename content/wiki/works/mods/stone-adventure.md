@@ -29,18 +29,6 @@ comments: true
 
 ---
 
-## 目录
-
-- [这是什么](#这是什么)
-- [内容亮点](#内容亮点)
-- [新手入门](#新手入门)
-- [玩法系统](#玩法系统)
-- [下载](#下载)
-- [更新日志](#更新日志)
-- [制作名单](#制作名单)
-
----
-
 ## 这是什么
 
 一款持续更新的 Minecraft 基岩版附加包。我们不改变原版的生存节奏，只是让脚边那些没人要的圆石，突然变得有用。
@@ -239,10 +227,11 @@ comments: true
 ### 鸣谢（排名不分先后）
 
 - simple-mq：部分技术支持、赞助支持
-- 星零大队长：部分贴图
-- 方漓猫：帮忙维护
+- 星零大队长：大部分纹理、Logo
+- 方漓猫：帮助维护
 - 星云本云：部分功能
 - StoneNugget：英文翻译
+- Призмарин：俄文翻译
 - MingxuanMC、爱发电用户_VBTH：赞助支持
 - 初汐HoPE：CustomAchievement 组件
 
@@ -282,3 +271,4 @@ comments: true
   {{< card link="https://files.ctnstudios.top/down.php/6646664c0fb2dff1e3d8ff000674be0a" title="立即下载" subtitle="最新版本：1.2.2" tag="支持基岩版1.26.40+" tagType="info" >}}
 {{< /cards >}}
 + [苦力怕论坛](https://klpbbs.com/thread-28013-1-1.html)
++ [MC百科](https://www.mcmod.cn/class/30320.html)
