@@ -12,7 +12,9 @@ comments: true
 <!--more-->
 
 欢迎来到烬墙下的大地，**行旅者（Voyager）**！
+
 这里也曾建立过统一的国度，但时间与神明让这一切都化作了尘沙。
+
 初次踏入，这片大地或许会让你感到荒芜、孤独，但随着探索的深入，潜藏在世界深处的秘密将逐渐被揭开……
 
 ## 模组介绍
@@ -45,7 +47,7 @@ comments: true
 本项目文本量较大，推荐搭配[基岩版翻译修正](https://github.com/ff98sha/mclangcn)+[原版中文字符全角修复](https://mcpedl.com/vanilla-chinese-characters-and-full-width-punctuation-characters-fix/)附加包使用。
 
 ## 版权声明
-本项目由Team Occultus开发，采用 HY-OSS 许可证授权
+本项目由[Team Occultus](https://www.ctnstudios.top/wiki/department/occultus/)开发，采用 HY-OSS 许可证授权
 
 重要提示：使用/修改/分发本项目，即视为同意遵守HY-OSS许可证全部条款。
 
