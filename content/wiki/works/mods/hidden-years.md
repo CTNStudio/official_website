@@ -1,23 +1,27 @@
 ---
-title: 隐藏之年²
+title: 隐藏之年²：天边的迦万涅尔
 weight: 1
 type: docs
 next: /wiki/works/mods/stone-craft
 comments: true
 ---
-[![隐藏之年](https://s41.ax1x.com/2026/02/17/pZONYge.png)](https://hy2.ctnstudios.top/)
+[![隐藏之年](https://i.imgs.ovh/2026/11/29/96254703d32297bdcfbb51c8f56865cd.png)](https://hy2.ctnstudios.top/)
 
-**隐藏之年²**是一款持续完善的Minecraft开源冒险模组。本项目从底层重构游戏体验，初入与原版无异，随探索深入将逐步解锁世界深处的秘密，拥有完整的任务链、职业体系、魔法系统与全新物资体系。
+**隐藏之年²：天边的迦万涅尔**是一款持续完善的Minecraft开源冒险模组。本项目从底层重构游戏体验，初入与原版无异，随探索深入将逐步解锁世界深处的秘密，拥有完整的任务链、职业体系、魔法系统与全新物资体系。
 
 <!--more-->
+
+欢迎来到烬墙下的大地，**行旅者（Voyager）**！
+这里也曾建立过统一的国度，但时间与神明让这一切都化作了尘沙。
+初次踏入，这片大地或许会让你感到荒芜、孤独，但随着探索的深入，潜藏在世界深处的秘密将逐渐被揭开……
 
 ## 模组介绍
 
 > 你自孤单的长眠中醒来，无数风雨使坚石也作尘沙。
->
+> 
 > 穿越旖旎的风景，探索未知的世间。
->
-> 此时此刻，广阔的天地任你探索；过去未来，历史将由你书写。 ​
+> 
+> 此时此刻，广阔的天地任你探索；过去未来，历史将由你书写。​
 
 **⚔️多样职业路线**：从初始旅者逐步进阶，解锁专属强力技能与进阶职业，适配不同游玩风格
 
@@ -38,7 +42,7 @@ comments: true
 **💍丰富的饰品**：合理搭配不同的饰品，为战斗助力！
 
 ## 体验建议
-本项目文本量较大，推荐搭配[基岩版翻译修正](https://github.com/ff98sha/mclangcn)+[原版中文字符全角修复](https://mcpedl.com/vanilla-chinese-characters-and-full-width-punctuation-characters-fix/)附加包使用
+本项目文本量较大，推荐搭配[基岩版翻译修正](https://github.com/ff98sha/mclangcn)+[原版中文字符全角修复](https://mcpedl.com/vanilla-chinese-characters-and-full-width-punctuation-characters-fix/)附加包使用。
 
 ## 版权声明
 本项目由Team Occultus开发，采用 HY-OSS 许可证授权
@@ -154,6 +158,7 @@ END OF TERMS AND CONDITIONS
   {{< card link="https://klpbbs.com/thread-85797-1-1.html" title="立即下载" subtitle="最新版本：3.0.17 | ✨由于访问速度、更新速度等优势，我们强烈推荐您使用苦力怕论坛下载此Addon！✨" tag="来自苦力怕论坛|支持基岩版26.30+" tagType="info" >}}
 {{< /cards >}}
 + [官网](https://hy.ctnstudios.top)
++ [苦力怕论坛](https://klpbbs.com/thread-85797-1-1.html)
 + [Codeberg](https://codeberg.org/TeamOccultus/HiddenYears2)
 + [MC百科](https://www.mcmod.cn/class/12453.html)
 + [MineBBS](https://www.minebbs.com/resources/6182/)
