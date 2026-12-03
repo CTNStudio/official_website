@@ -9,10 +9,10 @@ next: /NewBee
 
 - 中文名：方漓猫
 - 英文名：FangLimao
- - 性别：男
+- 别称：方琉璃、留璃
 
 ## 简介
-方漓猫在*2023年10月6日*经 NewBee 邀请加入星屹工作室，Team Occultus（隐年组）的负责人。
+方漓猫在*2023年10月6日*经 [NewBee](https://www.ctnstudios.top/wiki/members/oldb/) 邀请加入星屹工作室，[Team Occultus](https://www.ctnstudios.top/wiki/department/occultus/)（隐年开发组）的负责人。
 
 他主要负责《隐藏之年²：天边的迦万涅尔》的基岩版程序、编剧、策划、建筑。
 
