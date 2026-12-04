@@ -43,24 +43,15 @@ comments: true
 * 瘟疫之载会导致用户视角疯狂闪烁属于设定，可以通过副手手持特殊物品免疫。
 
 ## 更新日志
-{{< details title="以往更新日志" closed="true" >}}
-### 1.6.1
-- 修复 蜚玩家靠近他时会一直显示左手攻击
-- 修复 举父有攻击创造模式下的玩家的举动
-- 修复 冥鬼建模显示异常，野鬼一直举手
-- 修复 白猿攀爬爪贴墙之后飞起来特别高而且只能上升
-- 修复 蜚金身之后会强行执行鼠标左键（攻击/破坏）
-- 修复 荣草块茎泥土左键破坏只掉落块茎不掉落泥土
-- 修复 鹿蜀皮左键消耗物品但不召唤猪
-- 修复 骑的时候无法跨过一个高的方块儿，骑乘驯服的时候要自己来回下马上马
-- 修复 水马不上鞍或铠甲的话，他无法起骑而且野生的可以蹲下右键打开他的背包然后一旦进入水面就会一直来回跳并不会移动了，穿上盔甲后在背包界面不显示，骑乘机制问题
-- 修复 品红色的灯笼建模显示异常青色和淡蓝色灯笼颜色一模一样
+{{< details title="最新正式版" closed="true" >}}
+### 1.6.3
+- 修复一些已知问题
 
 {{< /details >}} 
 
 ## 相关链接
 {{< cards cols="1" >}}
-  {{< card link="https://1815184920.cdn.123clouddisk.com/1815184920/35716029#" title="立即下载" subtitle="最新版本：<img src='https://img.shields.io/modrinth/v/WxvSrj17?style=for-the-badge&logo=modrinth&logoColor=%2300AF5C&labelColor=rgba(0%2C%20128%2C%20255%2C%200.8)&color=rgba(0%2C%20128%2C%20255%2C%200.8)' style='border-radius: 5px;'>" tag="支持Forge 1.20.1" tagType="info" >}}
+  {{< card link="https://files.ctnstudios.top/down.php/c7a7d01b024b20cb523f12e53240b840.jar" title="立即下载" subtitle="最新版本：1.6.3" tag="支持Forge 1.20.1" tagType="info" >}}
 {{< /cards >}}
 + [Curseforge](https://www.curseforge.com/minecraft/mc-mods/mountains-poem)
 + [Modrinth](https://modrinth.com/mod/mountains-poem)
