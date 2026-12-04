@@ -30,6 +30,6 @@ next: /sn
 同时，他也是哔哩哔哩的游戏类自媒体创作者。
 
 ## 相关链接
-[哔哩哔哩](https://space.bilibili.com/489185984)
-[MC百科·作者页](https://www.mcmod.cn/author/29211.html)
-[MC百科·用户页](https://center.mcmod.cn/75323/)
+- [哔哩哔哩](https://space.bilibili.com/489185984)
+- [MC百科·作者页](https://www.mcmod.cn/author/29211.html)
+- [MC百科·用户页](https://center.mcmod.cn/75323/)
