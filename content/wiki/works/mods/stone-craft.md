@@ -98,7 +98,7 @@ comments: true
   {{< /tab >}}
   {{< tab name="1.19.2" icon="fabric" >}}
     {{< cards cols="1" >}}
-      {{< card link="https://files.ctnstudios.top/down.php/9996454e3a51cebc634707e9d4f066c7.jar" title="立即下载" subtitle="最新版本：1.0.6" tag="支持Forge 1.19.2" tagType="info" >}}
+      {{< card link="https://files.ctnstudios.top/down.php/1f1cf38becd916677ab984e2d9affea7.jar" title="立即下载" subtitle="最新版本：1.0.6" tag="支持Fabric 1.19.2" tagType="info" >}}
     {{< /cards >}}
   {{< /tab >}}
 {{< /tabs >}}

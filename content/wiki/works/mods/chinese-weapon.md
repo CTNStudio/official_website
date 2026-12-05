@@ -96,15 +96,14 @@ comments: true
 {{< /tabs >}}
 
 ## 更新日志
+{{< details title="最新正式版" closed="true" >}}
 
 <!-- 最新发布由页面从 GitHub Releases 自动同步，无需手动维护。
      tag 规范：<加载器>-<MC版本>-<模组版本>，例如 Forge-1.20.1-1.2.2.1；
      脚本会截掉前面的 加载器-MC版本-，只显示 1.2.2.1，并按 tag 分发到对应 tab -->
 <style>
 .cw-slot .cw-loading,.cw-slot .cw-empty{opacity:.7;font-size:.9rem}
-.cw-slot .cw-head{margin:.2rem 0 .5rem;font-size:1.05rem;font-weight:700;display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
-.cw-slot .cw-meta{font-size:.78rem;font-weight:400;opacity:.65}
-.cw-slot .cw-sub{margin:.7rem 0 .25rem;font-size:.85rem;font-weight:600;opacity:.8}
+.cw-slot .cw-head{margin:.2rem 0 .5rem;font-size:1.5rem;font-weight:700;display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
 .cw-slot .cw-badge{font-size:.7rem;font-weight:400;padding:.05rem .45rem;border-radius:999px;border:1px solid currentColor;opacity:.75}
 .cw-slot .cw-body{font-size:.92rem;line-height:1.7}
 .cw-slot .cw-body h4{font-size:.98rem;margin:.2rem 0 .3rem}
@@ -135,6 +134,8 @@ comments: true
   <p>当前浏览器未启用 JavaScript，无法自动同步。最新版本：<strong>1.2.2.1</strong>，详见 <a href="https://github.com/CTNStudio/ChineseWeapons/releases">GitHub Releases</a>。</p>
 </noscript>
 
+{{< /details >}} 
+
 <script>
 (() => {
   const cfg = document.getElementById('cw-releases');
@@ -162,7 +163,7 @@ comments: true
     return t;
   }
 
-  function toHtml(md) {
+  function toHtml(md, version) {
     if (!md) return '';
     const out = [];
     let inList = false;
@@ -172,7 +173,12 @@ comments: true
       const line = raw.replace(/\s+$/, '');
       let m;
       if (!line.trim()) { closeList(); continue; }
-      if ((m = line.match(/^\s*#{1,6}\s+(.*)$/))) { closeList(); out.push(`<h4>${inline(m[1])}</h4>`); continue; }
+      if ((m = line.match(/^\s*#{1,6}\s+(.*)$/))) {
+        closeList();
+        const heading = m[1].replace(/\s+#+$/, '').trim();
+        if (heading !== version) out.push(`<h4>${inline(heading)}</h4>`);
+        continue;
+      }
       if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) { closeList(); out.push('<hr>'); continue; }
       if ((m = line.match(/^\s*>\s?(.*)$/))) { closeList(); out.push(`<blockquote>${inline(m[1])}</blockquote>`); continue; }
       if ((m = line.match(/^\s*[-*+]\s+(.*)$/)) || (m = line.match(/^\s{4,}(\S.*)$/))) {
@@ -187,13 +193,6 @@ comments: true
     return out.join('');
   }
 
-  function fmtDate(iso) {
-    const d = new Date(iso || '');
-    if (isNaN(d.getTime())) return '';
-    const p = n => String(n).padStart(2, '0');
-    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-  }
-
   const TAG_RE = /^([A-Za-z]+)-(\d+(?:\.\d+)+)-(.+)$/;
   function parseTag(tag) {
     const m = String(tag || '').trim().match(TAG_RE);
@@ -202,7 +201,6 @@ comments: true
   }
 
   const ALL_LOADERS = ['forge', 'neoforge', 'fabric'];
-  const NAME = { forge: 'Forge', neoforge: 'NeoForge', fabric: 'Fabric', quilt: 'Quilt' };
   const HEAD_DOT = /^\s*(?:#{1,6}\s*)?[·•]\s*(.+?)\s*$/;
   const HEAD_PLAIN = /^\s*(?:#{1,6}\s*)?(forge|neoforge|fabric)(\s*[,，、\/&]\s*(forge|neoforge|fabric))+\s*$/i;
 
@@ -251,19 +249,17 @@ comments: true
   }
 
   function sectionsFor(rel, loader) {
-    return parseSections(rel.body).filter(s =>
+    const sections = parseSections(rel.body);
+    // Release 正文开头可能有版本标题、歌词或宣传语；只从首个加载器标签开始读取。
+    const firstLoaderSection = sections.findIndex(s => s.loaders);
+    const changelog = firstLoaderSection >= 0 ? sections.slice(firstLoaderSection) : sections;
+    return changelog.filter(s =>
       !s.loaders || s.loaders.length >= ALL_LOADERS.length || s.loaders.indexOf(loader) >= 0);
-  }
-
-  function labelOf(ls) {
-    return ls.map(l => NAME[l] || (l.charAt(0).toUpperCase() + l.slice(1))).join(', ');
   }
 
   function entry(rel, loader) {
     const p = parseTag(rel.tag_name);
-    const url = /^https:\/\//.test(rel.html_url || '') ? esc(rel.html_url) : '';
-    const title = esc(p ? p.version : (rel.tag_name || ''));
-    const head = url ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${title}</a>` : title;
+    const version = p ? p.version : String(rel.tag_name || '').trim();
     const pre = rel.prerelease ? '<span class="cw-badge">预发布</span>' : '';
 
     let secs = sectionsFor(rel, loader);
@@ -271,16 +267,10 @@ comments: true
       secs = [{ loaders: null, lines: String(rel.body).split('\n') }];
     }
 
-    const parts = [];
-    secs.forEach(s => {
-      const extra = s.loaders && s.loaders.length < ALL_LOADERS.length;
-      if (extra) parts.push(`<h4 class="cw-sub">·${esc(labelOf(s.loaders))}</h4>`);
-      const html = toHtml(s.lines.join('\n'));
-      if (html) parts.push(html);
-    });
+    const body = secs.map(s => toHtml(s.lines.join('\n'), version)).join('');
 
-    return `<h4 class="cw-head">${head}${pre}<span class="cw-meta">${esc(fmtDate(rel.published_at))}</span></h4>`
-      + `<div class="cw-body">${parts.join('') || '<p class="cw-empty">该版本未填写更新说明。</p>'}</div>`;
+    return `<h3 class="cw-head">${esc(version)}${pre}</h3>`
+      + `<div class="cw-body">${body || '<p class="cw-empty">该版本未填写更新说明。</p>'}</div>`;
   }
 
   function paint(rawList) {
@@ -317,8 +307,6 @@ comments: true
         .sort((a, b) => new Date(b.published_at || b.created_at) - new Date(a.published_at || a.created_at))
         .map(r => ({
           tag_name: r.tag_name || '',
-          html_url: r.html_url || '',
-          published_at: r.published_at || r.created_at,
           body: r.body || '',
           prerelease: !!r.prerelease
         }));
@@ -336,9 +324,9 @@ comments: true
 
 ## 相关链接
 {{< cards cols="1" >}}
-  {{< card link="https://files.ctnstudios.top/down.php/e4479edac3ba956d137b7f21cc0690c0.jar" title="立即下载" subtitle="最新版本：1.2.2.1" tag="支持Forge 1.20.1" tagType="info" >}}
-  {{< card link="https://files.ctnstudios.top/down.php/763fb92c7f8d4a438b2cca5df95aa67d.jar" title="立即下载" subtitle="最新版本：1.2.2.1" tag="Fabric 1.20.1" tagType="info" >}}
-  {{< card link="https://files.ctnstudios.top/down.php/884aeb2f810f96c65ceeab1c0787f5d5.jar" title="立即下载" subtitle="最新版本：1.2.2.1" tag="支持NeoForge 1.21.1" tagType="info" >}}
+  {{< card link="https://files.ctnstudios.top/down.php/770eaf9d51a58d96221cca0765a8df70.jar" title="立即下载" subtitle="最新版本：1.2.2.2" tag="支持Forge 1.20.1" tagType="info" >}}
+  {{< card link="https://files.ctnstudios.top/down.php/22a65f291306c630dd02bba04c6542a5.jar" title="立即下载" subtitle="最新版本：1.2.2.2" tag="Fabric 1.20.1" tagType="info" >}}
+  {{< card link="https://files.ctnstudios.top/down.php/377ebcf526cb068687094ec79968fe61.jar" title="立即下载" subtitle="最新版本：1.2.2.2" tag="支持NeoForge 1.21.1" tagType="info" >}}
 {{< /cards >}}
 
 {{< details title="不再受支持的版本" closed="true" >}}
