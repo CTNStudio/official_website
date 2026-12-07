@@ -42,7 +42,7 @@ weight: 8
 {{< /cards >}}
 ## 前成员
 {{< cards >}}
-  {{< card link="kastname" title="Kastname" subtitle="前副室长" >}}
+  {{< card link="fire/kastname" title="Kastname" subtitle="前副室长" >}}
 {{< /cards >}}
 
 > [!NOTE]- **已折叠**：该部分正在补充中，如有疑问请联系星屹工作室管理组
