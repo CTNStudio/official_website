@@ -3,7 +3,7 @@ title: Kastname
 type: docs
 weight: 1
 ---
-Kastname，缩写为“KN”。
+Kastname，简称为“KN”。
 
 他是星屹工作室（CTN STUDIO）的前副室长，现已被星零大队长于2024年2~5月辞退。
 
