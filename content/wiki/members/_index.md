@@ -39,7 +39,7 @@ weight: 8
 ### 其他
 {{< cards >}}
   {{< card link="prizmarin" title="Призмарин" subtitle="俄文本地化，外籍成员" >}}
-  {{< card link="fire/_index" title="前成员" subtitle="查看以前在工作室的成员" >}}
+  {{< card link="fire/index" title="前成员" subtitle="点击查看前成员" >}}
 {{< /cards >}}
 
 > [!NOTE]- **已折叠**：该部分正在补充中，如有疑问请联系星屹工作室管理组
