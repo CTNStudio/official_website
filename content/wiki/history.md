@@ -296,4 +296,4 @@ weight: 7
 - **12 月 12 日**：KN找到黑藓Black_Moss（YT）询问聊天记录
 - **12 月 13 日**：KN找到Qishi和初雪·冰询问聊天记录；Qishi寻找星零反馈此情况
 - **12 月 14 日**：KN找到史龙询问聊天记录；星零发现又有人被找了，询问KN发现他找了17人
-- **12 月 15 日**：《年声送福》英文名由「Ring In Good Fortune」更名为「YearEcho」
+- **12 月 15 日**：经过讨论，《年声送福》英文名由「Ring In Good Fortune」更名为「YearEcho」；史龙和星零分别设计了中文Logo和英文Logo的字形；MINGXUAN反馈星零先前KN的行为吓到了他
