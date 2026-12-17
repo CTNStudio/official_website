@@ -1,9 +1,9 @@
 ---
 title: 工作室成员
 type: docs
-prev: /wiki/history
+prev: /wiki/key-events
 next: /wiki/department
-weight: 8
+weight: 9
 ---
 
 ## 管理层
