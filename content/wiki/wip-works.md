@@ -35,7 +35,7 @@ comments: true
 * [官方交流群](https://qm.qq.com/q/Q8Nxh7VUIM)
 
 ## 年声送福
-**自然行记**是由[哈基尽](https://www.ctnstudios.top/wiki/members/jin/)发起的中国新年模组，计划于**2027年1~2月**发布，本模组的内容有关对联、鞭炮、美食、建筑有关内容，最大的卖点则是鞭炮物理系统，你可以让铁盆和铁桶被鞭炮炸飞，等各种有趣的功能。
 {{< callout type="warning" >}}
 目前尚且在开发中，无对外开放的可游玩版本。
 {{< /callout >}}
+**年声送福**（YearsEcho）是由[哈基尽](https://www.ctnstudios.top/wiki/members/jin/)发起的中国新年模组，计划于**2027年1~2月**发布，本模组的内容有关对联、鞭炮、美食、建筑有关内容，最大的卖点则是鞭炮物理系统，你可以让铁盆和铁桶被鞭炮炸飞，等各种有趣的功能。
