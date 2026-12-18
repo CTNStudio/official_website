@@ -2,7 +2,7 @@
 title: 工作室史
 type: docs
 prev: /wiki/works
-next: /wiki/members
+next: /wiki/key-events
 weight: 7
 ---
 # 简介
