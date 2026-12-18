@@ -14,4 +14,5 @@ weight: 8
   {{< card link="tianhua" title="天花炸群事件" subtitle="社区冲突" >}}
   {{< card link="carrotbbs" title="萝卜论坛事件" subtitle="社区冲突" >}}
   {{< card link="sc-baijing" title="石头工艺盗发侵权事件" subtitle="侵权事件" >}}
+  {{< card link="kn-wiki-data-2026" title="Kastname 违规私联成员事件" subtitle="违规骚扰" >}}
 {{< /cards >}}
