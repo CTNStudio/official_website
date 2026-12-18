@@ -2,6 +2,7 @@
 title: 石头工艺盗发侵权事件
 type: docs
 prev: CarrotBBS
+next: kn-wiki-data-2026
 weight: 3
 ---
 ## 概况
