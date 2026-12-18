@@ -1,7 +1,7 @@
 ---
 title: 工作室成员
 type: docs
-prev: /wiki/key-events/
+prev: /wiki/key-events
 next: /wiki/department
 weight: 9
 ---
