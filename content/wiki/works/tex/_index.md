@@ -1,7 +1,9 @@
 ---
 title: 纹理包&资源包
+weight: 2
 type: docs
 prev: /wiki/works/mods
+next: /wiki/works/special_offers
 ---
 这里收录了星屹工作室出品的维护中的纹理包/资源包
 {{< cards >}}

@@ -1,5 +1,6 @@
 ---
 title: 模组&附加包
+weight: 1
 type: docs
 next: /wiki/works/tex
 ---

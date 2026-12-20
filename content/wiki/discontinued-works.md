@@ -64,7 +64,6 @@ comments: true
 * Java版：[夸克网盘](https://pan.quark.cn/s/58b3b3bd2638)，提取码：CS43
 
 ## 矿树节
-**矿树节**是一款由星屹工作室开发、以植树节为主题的实用Mod。本 Mod 为原版的所有矿物添加了树木形态。
-### 下载链接
-+ [MC百科](https://www.mcmod.cn/download/19044.html)
-+ [Modrinth](https://modrinth.com/mod/tree-miner/version/CcnTMTm6)
+{{< cards >}}
+{{< card link="/wiki/works/special_offers/tree-miner" icon="lucide:sprout" tag="为2025年国际植树节打造" tagType="info" title="矿树节" subtitle="以植树节为主题的实用模组" >}}
+{{< /cards >}}
