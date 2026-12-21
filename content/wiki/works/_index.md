@@ -19,6 +19,7 @@ weight: 6
 ## 纹理包
 {{< cards >}}
   {{< card link="tex/mix-vanilla" title="经典混合纹理包" subtitle="在旧版形状的基础上融入了新版的上色风格！" >}}  
+  {{< card link="tex/ctn-as" title="Actions & Stuff 兼容包" subtitle="为 Action & Stuff 动作优化模组打造的通用兼容包" >}}
 {{< /cards >}}
 
 [在此](tex)浏览全部。
